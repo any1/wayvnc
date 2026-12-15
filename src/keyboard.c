@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <string.h>
 #include <wayland-client-protocol.h>
 #include <xkbcommon/xkbcommon-keysyms.h>
@@ -54,6 +55,22 @@ struct kb_mods {
 
 static void save_mods(struct keyboard* self, struct kb_mods* mods);
 
+static xkb_keysym_t normalize_symbol(xkb_keysym_t symbol)
+{
+	if (symbol < 0x01000100 || symbol > 0x0110ffff)
+		return symbol;
+
+	uint32_t codepoint = xkb_keysym_to_utf32(symbol);
+	if (!codepoint)
+		return symbol;
+
+	xkb_keysym_t mapped = xkb_utf32_to_keysym(codepoint);
+	if (mapped == XKB_KEY_NoSymbol)
+		return symbol;
+
+	return mapped;
+}
+
 static void append_entry(struct keyboard* self, xkb_keysym_t symbol,
                          xkb_keycode_t code, int level, int group)
 {
@@ -71,7 +88,7 @@ static void append_entry(struct keyboard* self, xkb_keysym_t symbol,
 	struct table_entry* entry =
 		&self->lookup_table[self->lookup_table_length++];
 
-	entry->symbol = symbol;
+	entry->symbol = normalize_symbol(symbol);
 	entry->code = code;
 	entry->level = level;
 	entry->group = group;
@@ -300,6 +317,8 @@ static struct table_entry* keyboard_find_symbol_in_group(const struct keyboard* 
 static struct table_entry* keyboard_find_symbol(struct keyboard* self,
                                          xkb_keysym_t symbol)
 {
+	symbol = normalize_symbol(symbol);
+
 	int n_groups = xkb_keymap_num_layouts(self->keymap);
 	struct table_entry* entry = NULL;
 	int current_group = get_current_layout_group(self);
