@@ -1932,7 +1932,7 @@ static void client_init_transient_seat(struct wayvnc_client* self)
 	// TODO: Make this asynchronous
 	wl_display_roundtrip(wayland->display);
 
-	assert(self->seat);
+	nvnc_assert(self->seat, "Transient seat creation did not finish in one round-trip");
 }
 
 static void client_init_seat(struct wayvnc_client* self)
