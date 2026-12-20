@@ -1278,6 +1278,14 @@ static void on_audio_config(struct nvnc_client* nvnc_client,
 }
 #endif
 
+static bool are_keysyms_forced(void)
+{
+	static int result = -1;
+	if (result < 0)
+		result = !!getenv("WAYVNC_FORCE_KEYSYMS");
+	return result;
+}
+
 static int init_nvnc(struct wayvnc* self)
 {
 	self->nvnc = nvnc_new();
@@ -1341,7 +1349,9 @@ static int init_nvnc(struct wayvnc* self)
 	nvnc_set_normalised_pointer_fn(self->nvnc, on_pointer_event);
 
 	nvnc_set_key_fn(self->nvnc, on_key_event);
-	nvnc_set_key_code_fn(self->nvnc, on_key_code_event);
+
+	if (!are_keysyms_forced())
+		nvnc_set_key_code_fn(self->nvnc, on_key_code_event);
 
 	nvnc_set_new_client_fn(self->nvnc, on_nvnc_client_new);
 	nvnc_set_cut_text_fn(self->nvnc, on_client_cut_text);
