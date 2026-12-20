@@ -379,6 +379,16 @@ static struct table_entry* match_level(struct keyboard* self,
 			break;
 	}
 
+	// Shifted tabs are a special case in the RFB protocol
+	if (symbol == XKB_KEY_Tab) {
+		struct table_entry* iso_left_tab =
+			keyboard_find_symbol(self, XKB_KEY_ISO_Left_Tab);
+		int level = xkb_state_key_get_level(self->state,
+				iso_left_tab->code, iso_left_tab->group);
+		if (iso_left_tab->level == level)
+			return iso_left_tab;
+	}
+
 	return NULL;
 }
 
