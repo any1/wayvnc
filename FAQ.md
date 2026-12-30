@@ -41,3 +41,28 @@ A: Let's say you want to control the host at `$host` which is already up and run
 
   * `ssh -L 5900:localhost:5900 $user@$host WAYLAND_DISPLAY=wayland-1 wayvnc localhost`
   * Now, connect from your local device (VNC tunneled through SSH session): `vncviewer localhost:5900`
+**Q: Does wayvnc support reverse VNC connections?**
+
+A: wayvnc does not have a built-in reverse connection mode. For remote access
+through NAT or a firewall, the recommended approach is to use SSH port
+forwarding:
+
+```sh
+# On the machine running wayvnc
+ssh -R 5900:localhost:5900 user@technician-host
+```
+
+Then connect the VNC viewer on the technician host to `localhost:5900`.
+
+If SSH tunneling is not available, a Unix socket can bridge wayvnc's Wayland
+connection to a listening VNC viewer with `socat`:
+
+```sh
+WAYVNC_SOCKET=$XDG_RUNTIME_DIR/wayvnc.socket
+wayvnc -u "$WAYVNC_SOCKET" &
+socat unix-connect:"$WAYVNC_SOCKET" tcp-connect:technician-host:5500
+```
+
+The technician runs a listening viewer such as `xtigervncviewer -listen` on
+port 5500. This is a client-side workaround rather than a native reverse
+connection feature.
