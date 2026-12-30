@@ -1080,6 +1080,7 @@ static int add_listening_address(struct wayvnc* self, const char* address,
 			rc = nvnc_listen(self->nvnc, fd, stream_type);
 			break;
 		default:
+			fprintf(stderr, "wayvnc: unsupported socket type %d\n", socket_type);
 			abort();
 	}
 

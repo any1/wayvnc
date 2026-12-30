@@ -14,6 +14,7 @@
  * PERFORMANCE OF THIS SOFTWARE.
  */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <unistd.h>
@@ -417,6 +418,7 @@ static struct wv_buffer* wv_buffer_create(const struct wv_buffer_config* config)
 	case WV_BUFFER_UNSPEC:;
 	}
 
+	fprintf(stderr, "wayvnc: unsupported buffer type %d\n", config->type);
 	abort();
 	return NULL;
 }
@@ -461,6 +463,7 @@ static void wv_buffer_destroy(struct wv_buffer* self)
 	case WV_BUFFER_UNSPEC:;
 	}
 
+	fprintf(stderr, "wayvnc: unsupported buffer type %d\n", self->type);
 	abort();
 }
 

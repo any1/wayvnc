@@ -17,6 +17,7 @@
 #include "image-source.h"
 
 #include <assert.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 
@@ -33,6 +34,7 @@ const char* image_source_power_state_name(enum image_source_power_state state)
 	case IMAGE_SOURCE_POWER_UNKNOWN:
 		return "UNKNOWN";
 	}
+	fprintf(stderr, "wayvnc: unsupported image source power state %d\n", state);
 	abort();
 	return NULL;
 }

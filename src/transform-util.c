@@ -36,6 +36,7 @@
  * SOFTWARE.
  */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <wayland-client.h>
 #include <pixman.h>
@@ -131,6 +132,7 @@ void wv_pixman_transform_from_wl_output_transform(pixman_transform_t* dst,
 	}
 #undef F1
 
+	fprintf(stderr, "wayvnc: unsupported output transform %d\n", src);
 	abort();
 }
 
