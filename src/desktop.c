@@ -286,7 +286,8 @@ static void desktop_image_source_output_removed(struct observer* observer,
 		if (desktop_output->output == output)
 			break;
 
-	assert(desktop_output && desktop_output->output == output);
+	if (!desktop_output || desktop_output->output != output)
+		return;
 
 	LIST_REMOVE(desktop_output, link);
 	desktop_output_destroy(desktop_output);
