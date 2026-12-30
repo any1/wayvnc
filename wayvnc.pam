@@ -1,2 +1,8 @@
-auth    required pam_unix.so nodelay deny=3 unlock_time=600
-account required pam_unix.so nodelay deny=3 unlock_time=600
+# PAM configuration for wayvnc. Install as /etc/pam.d/wayvnc when using
+# enable_pam=true. The pam_faillock lines lock the account for a short time
+# after repeated failed password attempts.
+auth    requisite               pam_faillock.so preauth
+auth    [success=1 default=bad] pam_unix.so nodelay
+auth    [default=die]           pam_faillock.so authfail
+auth    required                pam_faillock.so authsucc
+account required                pam_unix.so nodelay
