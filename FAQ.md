@@ -41,3 +41,21 @@ A: Let's say you want to control the host at `$host` which is already up and run
 
   * `ssh -L 5900:localhost:5900 $user@$host WAYLAND_DISPLAY=wayland-1 wayvnc localhost`
   * Now, connect from your local device (VNC tunneled through SSH session): `vncviewer localhost:5900`
+
+**Q: How can I use wayvnc with a virtual (headless) output as a side-car screen?**
+
+A: On Sway you can create virtual outputs and run one wayvnc instance per output. Create the output, configure its resolution and position, and pass its name to `wayvnc --output`:
+
+```sh
+swaymsg create_output
+swaymsg output HEADLESS-1 resolution 1920x1080 position 1920 0
+wayvnc --output HEADLESS-1
+```
+
+The output name is usually `HEADLESS-1`, `HEADLESS-2`, and so on. Repeat the steps and start another wayvnc instance for each additional screen, then connect each VNC viewer to its own port. On Sway 1.8 and newer, remove a temporary output when you are done with:
+
+```sh
+swaymsg output HEADLESS-1 unplug
+```
+
+Other compositors expose virtual outputs through their own tools; configure the output there and pass the resulting output name to `wayvnc --output` in the same way.
