@@ -254,6 +254,11 @@ key_state_failure:
 
 void keyboard_destroy(struct keyboard* self)
 {
+	for (size_t i = 0; i < self->key_state.len; ++i) {
+		xkb_keycode_t code = (xkb_keycode_t)self->key_state.storage[i];
+		send_key(self, code, false);
+	}
+
 	zwp_virtual_keyboard_v1_destroy(self->virtual_keyboard);
 	free(self->lookup_table);
 	xkb_state_unref(self->state);
