@@ -191,6 +191,15 @@ allow_broken_crypto=true
 DES authentication does not work when `enable_pam` is enabled, as PAM overrides
 password-based authentication.
 
+#### PAM authentication
+
+To authenticate VNC clients against the local system accounts instead of a
+plain-text password, install `wayvnc.pam` as `/etc/pam.d/wayvnc` and set
+`enable_pam=true` in the wayvnc config. The example PAM stack uses
+`pam_faillock` to temporarily lock an account after repeated failed password
+attempts; on systems without `pam_faillock`, adapt the file to the local PAM
+configuration.
+
 On a network you do not fully trust, use SSH tunneling or a VPN to provide
 encryption.
 
