@@ -55,10 +55,15 @@ apt build-dep wayvnc
 
 #### For Ubuntu
 ```
-apt install meson libdrm-dev libxkbcommon-dev libwlroots-dev libjansson-dev \
+apt install meson libdrm-dev libxkbcommon-dev libjansson-dev \
 	libpam0g-dev libgnutls28-dev libavfilter-dev libavcodec-dev \
 	libavutil-dev libturbojpeg0-dev scdoc
 ```
+
+On Ubuntu 26.04 and newer the wlroots development package used by the
+integration tests is versioned; install `libwlroots-0.19-dev` (or the matching
+versioned package) instead of `libwlroots-dev`. On older releases use
+`libwlroots-dev`.
 
 #### Additional build-time dependencies
 
